@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El consumista arrepentido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white text-gray-900">
+    <div id="root"></div>
+    <script>
+      const preguntas = [
+        { texto: "¿Cuántos kilómetros recorrió tu prenda desde la fábrica hasta tus manos?", opciones: ["Más de 10.000 km","5.000–10.000 km","1.000–5.000 km","100–1.000 km","Menos de 100 km"] },
+        { texto: "¿De qué está hecha tu prenda?", opciones: ["Sintético a secas","Natural, pero manufacturado por una empresa contaminante","Sintético reciclado","Natural, procesado localmente con buenas prácticas","Natural y reciclado"] },
+        { texto: "¿Qué tipo de empresa lo produce?", opciones: ["Multinacional con producción deslocalizada","Empresa nacional, producción deslocalizada","Empresa nacional que produce local a gran escala","Empresa nacional (extranjera), producción local","Empresa nacional, producción local y buenas prácticas"] },
+        { texto: "¿Cuánto te lo pones?", opciones: ["Solo dos veces al año","Cada 2 o 3 meses","Una vez al mes","Dos veces al mes","Más de dos veces al mes"] },
+        { texto: "¿Cuánto crees que te va a durar?", opciones: ["1 año","2 años","3 años","4 años","5 años"] },
+        { texto: "¿Qué ventajas ambientales tiene tu prenda?", opciones: ["Producción en serie con procesos contaminantes adicionales","Producción en serie sin visión ambiental","Producción artesanal con bajo impacto ambiental","Producción con enfoque en reducir agua y energía","Cada venta implica acción social o ambiental"] },
+        { texto: "¿Cuántas prendas tienes en tu clóset?", opciones: ["Más de 200","100–200","75–50","25–50","Menos de 25"] },
+        { texto: "¿Qué haces con la ropa que ya no usas?", opciones: ["La boto a la basura","La dejo guardada","La dono sin saber destino","La regalo o intercambio directamente","La transformo o reutilizo"] },
+        { texto: "¿Cómo lavas esta prenda?", opciones: ["Lavadora, agua caliente y detergente convencional","Lavadora, agua caliente","Lavadora, agua fría","Lavadora, agua fría + detergente ecológico","A mano con jabón biodegradable"] },
+        { texto: "¿Dónde compraste esta prenda?", opciones: ["Tienda fast fashion internacional","Cadena nacional","Emprendimiento local","Segunda mano o feria de intercambio","Hecha en casa, heredada o recuperada"] },
+        { texto: "¿Cómo eliges tu ropa?", opciones: ["Por moda o tendencia","Por impulso o promociones","Que combine con lo que ya tengo","Evalúo materiales y producción","Priorizo durabilidad y ética"] },
+        { texto: "¿Cuántas veces piensas usarla antes de comprarla?", opciones: ["No lo pienso","2–3 veces","10 veces","Más de 30 veces","Durante años, hasta que no dé más"] },
+        { texto: "¿Cómo gestionas tu clóset?", opciones: ["Renuevo cada temporada","Compro ropa nueva cada mes","Solo repongo lo necesario","Hago rotaciones conscientes","Tengo un clóset cápsula"] },
+        { texto: "¿Qué tanto investigas sobre la marca?", opciones: ["No me importa","Solo si es conocida","Leo etiquetas","Reviso impacto ambiental o laboral","Consumo solo marcas verificadas en sostenibilidad"] }
+      ];
+
+      const respuestas = new Array(preguntas.length).fill(null);
+      let mostrarResultado = false;
+      let preguntaActual = 0;
+
+      function render() {
+        const root = document.getElementById("root");
+        let html = '<div class="p-4 max-w-2xl mx-auto space-y-6 text-center">';
+        html += '<h1 class="text-2xl font-bold">El consumista arrepentido 🧵🌱</h1>';
+
+        if (!mostrarResultado) {
+          const pregunta = preguntas[preguntaActual];
+          html += `<img src="https://cdn-icons-png.flaticon.com/512/2917/2917993.png" class="w-20 h-20 mx-auto" alt="ropa" />`;
+          html += `<div class="p-4 border rounded-xl shadow">
+            <p class="font-semibold mb-4">${preguntaActual + 1}/${preguntas.length}. ${pregunta.texto}</p>
+            <div class="space-y-2">`;
+          pregunta.opciones.forEach((opcion, j) => {
+            const activa = respuestas[preguntaActual] === j + 1 ? 'bg-green-100 border-green-400' : 'hover:bg-gray-100';
+            html += `<button onclick="seleccionar(${preguntaActual}, ${j})" class="block w-full text-left px-3 py-2 rounded border ${activa}">${j + 1}. ${opcion}</button>`;
+          });
+          html += '</div></div>';
+
+          if (respuestas[preguntaActual]) {
+            html += `<button onclick="siguiente()" class="bg-green-600 text-white px-4 py-2 mt-4 rounded shadow hover:bg-green-700">Siguiente</button>`;
+          }
+
+        } else {
+          const total = respuestas.reduce((a, b) => a + (b || 0), 0);
+          let nivel = "";
+          if (total <= 14) {
+            nivel = "1. Eres un consumista impulsivo que no te has parado a pensar en las consecuencias de tus actos. Nos vas a destruir a todos.";
+          } else if (total <= 28) {
+            nivel = "2. Te gusta la moda, y estás dispuesto a contaminar por ir a la última, pero quizá tus hijos no tengan tanto estilo cuando les toque vestir con su traje antiradiactividad y toxicidad.";
+          } else if (total <= 42) {
+            nivel = "3. Eres exigente y eliges concienzudamente tu vestuario. Sin embargo eres poco congruente frente a las consecuencias de tus compras. Párate y mira bien si necesitas tanta ropa y si la usas realmente.";
+          } else if (total <= 56) {
+            nivel = "4. Eres un consumidor consciente que buscas lo mejor para ti y para el planeta. Eso no te quita ni una pizca de elegancia y además te hace más interesante. ¡Sigue así!";
+          } else {
+            nivel = "5. Eres el rey de la slow fashion, elegante, pero comprometido con el medio ambiente. Podrás seguir a la moda toda la vida sin miedo a desintegrar el universo.";
+          }
+          html += `<img src="https://cdn-icons-png.flaticon.com/512/9571/9571597.png" class="w-24 h-24 mx-auto" alt="premio" />`;
+          html += `<div class="text-xl font-bold">🎯 Tu puntaje total es: ${total} / ${preguntas.length * 5}</div>`;
+          html += `<p class="italic mt-4">${nivel}</p>`;
+        }
+
+        html += '</div>';
+        root.innerHTML = html;
+      }
+
+      function seleccionar(i, j) {
+        respuestas[i] = j + 1;
+        render();
+      }
+
+      function siguiente() {
+        if (preguntaActual < preguntas.length - 1) {
+          preguntaActual++;
+          render();
+        } else {
+          mostrarResultado = true;
+          render();
+        }
+      }
+
+      window.seleccionar = seleccionar;
+      window.siguiente = siguiente;
+      document.addEventListener("DOMContentLoaded", render);
+    </script>
+  </body>
+</html>
